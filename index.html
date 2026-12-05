@@ -401,12 +401,12 @@
 <li><strong>At pay-per-token prices:</strong> about $379 at my last reading of Claude Code’s status line, on the morning of the second day. Token use grew by roughly a third after that.</li>
 </ul>
 <h2 id="next-steps">Next steps</h2>
-<p>The firmware has had its first run on real hardware: flashed to a bare ESP32 board, it booted, paired securely with my Android phone, and stored a setting I sent over Bluetooth. With no sensors attached it kept the lasers dark, as designed. Everything else is still ahead.</p>
+<p>The firmware has had its first run on real hardware: flashed to a bare ESP32 board, it booted, paired securely with my Android phone, and took commands from the control panel on this site. With no sensors attached it refused to light the lasers and ended the show, as designed. Everything else is still ahead.</p>
 <ol type="1">
 <li><strong>Order the circuit board</strong> and solder it.</li>
 <li><strong>Print the test coupons first,</strong> then the parts. The parts pass geometric checks, which is not the same as fitting together.</li>
 <li><strong>Run the bench checklist</strong> with motors, lasers and sensors connected. It covers each function step by step.</li>
-<li><strong>Use the control panel on the real device.</strong> Its byte format is tested against the firmware’s, and the Bluetooth link works from a generic test app; the panel itself has not talked to the board yet.</li>
+<li><strong>Use the control panel on the finished device.</strong> It already connects to the bare board and sends commands; the status it shows back still has to be checked against real motors and sensors.</li>
 <li><strong>Measure the laser power</strong> with a power meter. Until then it is “as rated by the seller”.</li>
 <li><strong>Mount it in the tree,</strong> level it, and check the level again after the first warm month.</li>
 </ol>
