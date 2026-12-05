@@ -67,7 +67,7 @@
 <p>I wrote it for people learning to build things with AI. It shows my prompts as I typed them, the questions Claude asked back, which decisions were mine and which were Claude’s, what the reviews caught, what went wrong, and what it cost.</p>
 <h2 id="what-it-is">What it is</h2>
 <ul>
-<li><strong>The tree:</strong> my ice cream bean tree, about 10 m high and 30 m around, dense enough to make its own shade.</li>
+<li><strong>The tree:</strong> my ice cream bean tree, about 10 m high, with a canopy about 30 m around, dense enough to make its own shade.</li>
 <li><strong>The effect:</strong> eight red dots moving over the underside of the canopy, seen from the trunk looking up.</li>
 <li><strong>How:</strong> eight fixed laser modules (635 nm, rated 0.5 mW each, about a tenth of an ordinary laser pointer) shine onto one small head covered in mirror tiles. Two small stepper motors pan and tilt the head. Each tile sits at a different angle, so one motor movement sends every dot along its own path.</li>
 <li><strong>Brains:</strong> an ESP32 running ESP-IDF firmware, controlled over Bluetooth, WiFi off.</li>
@@ -370,21 +370,21 @@
 <tbody>
 <tr>
 <td>Fable 5.2</td>
-<td>0.70 M</td>
-<td>2.3 M</td>
-<td>136 M</td>
+<td>0.82 M</td>
+<td>2.8 M</td>
+<td>156 M</td>
 </tr>
 <tr>
 <td>Opus 5.5</td>
-<td>6.9 M</td>
-<td>25.2 M</td>
-<td>582 M</td>
+<td>7.0 M</td>
+<td>25.4 M</td>
+<td>592 M</td>
 </tr>
 <tr>
 <td>Sonnet 5.5</td>
-<td>0.34 M</td>
-<td>2.1 M</td>
-<td>17.7 M</td>
+<td>0.38 M</td>
+<td>2.3 M</td>
+<td>21.3 M</td>
 </tr>
 <tr>
 <td>Haiku 5.5</td>
@@ -399,7 +399,7 @@
 <h3 id="cost">Cost</h3>
 <ul>
 <li><strong>What I actually paid:</strong> a $100 per month Claude plan, with nothing bought on top.</li>
-<li><strong>At pay-per-token prices:</strong> about $379 at my last reading of Claude Code’s status line, on the morning of the second day. Token use grew by roughly a third after that.</li>
+<li><strong>At pay-per-token prices:</strong> about $475 for the project itself. That is my estimate from the token counts above at list prices, checked against one reading of Claude Code’s status line. It leaves out roughly $55 spent on writing this page.</li>
 </ul>
 <h2 id="next-steps">Next steps</h2>
 <p>The firmware has had its first run on real hardware: flashed to a bare ESP32 board, it booted, paired securely with my Android phone, and took commands from the control panel on this site. With no sensors attached it refused to light the lasers and ended the show, as designed. Everything else is still ahead.</p>
