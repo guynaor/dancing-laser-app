@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101418">
+  <title>Dancing Laser</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    body { margin: 0; padding: 16px; max-width: 480px; margin-inline: auto;
+           background: #101418; color: #e8ecf0; font: 18px/1.4 system-ui, sans-serif; }
+    h1 { font-size: 24px; margin: 0 0 12px; }
+    h2 { font-size: 16px; margin: 24px 0 8px; color: #9aa7b4; font-weight: normal; }
+    button, select, input { font: inherit; color: inherit; background: #222b34;
+           border: 2px solid #34414d; border-radius: 10px; padding: 0 12px;
+           min-height: 56px; box-sizing: border-box; }
+    button:disabled, select:disabled, input:disabled { opacity: 0.4; }
+    button[aria-pressed="true"] { border-color: #ff4d4d; background: #3a2226; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .row > * { flex: 1 1 30%; }
+    select, #connect, #reconnect { width: 100%; }
+    #custom { flex: 2 1 40%; }
+    #message { min-height: 1.4em; margin: 12px 0; color: #ffb454; }
+    #status { background: #1a2129; border-radius: 10px; padding: 12px; margin: 0; }
+    #status div { display: flex; justify-content: space-between; }
+    #status dt { color: #9aa7b4; }
+    #status dd { margin: 0; }
+  </style>
+</head>
+<body>
+  <h1>Dancing Laser</h1>
+
+  <button id="connect">Connect</button>
+  <button id="reconnect" hidden>Reconnect</button>
+  <p id="message"></p>
+
+  <h2>Status</h2>
+  <dl id="status">
+    <div><dt>Connection</dt><dd id="st-link">not connected</dd></div>
+    <div><dt>Scheduler</dt><dd id="st-scheduler">-</dd></div>
+    <div><dt>Safety</dt><dd id="st-safety">-</dd></div>
+    <div><dt>Last fault</dt><dd id="st-fault">-</dd></div>
+    <div><dt>Supply</dt><dd id="st-supply">-</dd></div>
+    <div><dt>Light</dt><dd id="st-light">-</dd></div>
+  </dl>
+
+  <h2>Tonight</h2>
+  <div class="row">
+    <button id="show-on" class="control">Show ON</button>
+    <button id="show-off" class="control">Show OFF</button>
+  </div>
+
+  <h2>Show length</h2>
+  <div class="row" id="presets"></div>
+  <div class="row" style="margin-top: 8px">
+    <input id="custom" class="control" type="number" inputmode="numeric">
+    <button id="custom-set" class="control">Set</button>
+  </div>
+
+  <h2>Routine</h2>
+  <select id="routine" class="control"></select>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

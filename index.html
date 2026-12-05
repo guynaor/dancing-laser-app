@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dancing Laser</title>
+<meta name="description" content="How one person built a laser projector for a tree with Claude Code in two days, with the prompts, the decisions, the reviews and the cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="canopy">
+  <nav class="topbar" aria-label="Site">
+    <a class="panel-link" href="app/">Control panel</a>
+    <a class="lang" href="he.html" lang="he" hreflang="he">עברית</a>
+  </nav>
+  <svg class="dots" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="glow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <g class="branches" fill="none" stroke-linecap="round">
+      <path d="M600 600 C590 470 610 380 560 300 C520 236 430 210 330 150"/>
+      <path d="M600 600 C612 480 640 400 720 330 C800 262 900 250 1010 170"/>
+      <path d="M572 330 C540 250 560 170 520 60"/>
+      <path d="M700 350 C760 270 760 190 820 70"/>
+      <path d="M430 215 C340 240 250 230 130 280"/>
+      <path d="M900 262 C990 290 1070 280 1170 330"/>
+    </g>
+    <g class="laser">
+      <g style="--ax:46px;--ay:-30px;--bx:-20px;--by:-58px;--cx:-52px;--cy:14px"><circle cx="250" cy="170" r="13" filter="url(#glow)"/><circle cx="250" cy="170" r="4.5"/></g>
+      <g style="--ax:-38px;--ay:-44px;--bx:30px;--by:-70px;--cx:58px;--cy:-10px"><circle cx="385" cy="232" r="13" filter="url(#glow)"/><circle cx="385" cy="232" r="4.5"/></g>
+      <g style="--ax:60px;--ay:18px;--bx:24px;--by:-52px;--cx:-34px;--cy:-28px"><circle cx="540" cy="120" r="13" filter="url(#glow)"/><circle cx="540" cy="120" r="4.5"/></g>
+      <g style="--ax:-56px;--ay:22px;--bx:-70px;--by:-30px;--cx:-12px;--cy:-60px"><circle cx="690" cy="230" r="13" filter="url(#glow)"/><circle cx="690" cy="230" r="4.5"/></g>
+      <g style="--ax:28px;--ay:-62px;--bx:74px;--by:-24px;--cx:40px;--cy:36px"><circle cx="820" cy="140" r="13" filter="url(#glow)"/><circle cx="820" cy="140" r="4.5"/></g>
+      <g style="--ax:-30px;--ay:-48px;--bx:-78px;--by:10px;--cx:-44px;--cy:-46px"><circle cx="985" cy="236" r="13" filter="url(#glow)"/><circle cx="985" cy="236" r="4.5"/></g>
+      <g style="--ax:52px;--ay:40px;--bx:10px;--by:46px;--cx:-48px;--cy:30px"><circle cx="1060" cy="110" r="13" filter="url(#glow)"/><circle cx="1060" cy="110" r="4.5"/></g>
+      <g style="--ax:-64px;--ay:-12px;--bx:-36px;--by:-40px;--cx:26px;--cy:30px"><circle cx="118" cy="252" r="13" filter="url(#glow)"/><circle cx="118" cy="252" r="4.5"/></g>
+    </g>
+  </svg>
+  <div class="hero">
+    <h1>Dancing Laser</h1>
+    <p class="lede">Eight faint red dots dancing in the canopy of a very large tree, and how I built the thing that makes them with Claude Code in two days, without typing any code.</p>
+  </div>
+</header>
+<main>
+
+<nav class="contents" aria-label="On this page">
+<h2>On this page</h2>
+<ul>
+<li><a href="#what-it-is" id="toc-what-it-is">What it is</a></li>
+<li><a href="#pictures" id="toc-pictures">Pictures</a></li>
+<li><a href="#the-first-prompt" id="toc-the-first-prompt">The first prompt</a></li>
+<li><a href="#the-questions-claude-asked" id="toc-the-questions-claude-asked">The questions Claude asked</a></li>
+<li><a href="#prompts-that-changed-the-project" id="toc-prompts-that-changed-the-project">Prompts that changed the project</a></li>
+<li><a href="#how-the-work-was-organised" id="toc-how-the-work-was-organised">How the work was organised</a></li>
+<li><a href="#what-the-reviews-caught" id="toc-what-the-reviews-caught">What the reviews caught</a></li>
+<li><a href="#what-claude-got-wrong" id="toc-what-claude-got-wrong">What Claude got wrong</a></li>
+<li><a href="#who-decided-what" id="toc-who-decided-what">Who decided what</a></li>
+<li><a href="#the-numbers-so-far" id="toc-the-numbers-so-far">The numbers so far</a></li>
+<li><a href="#next-steps" id="toc-next-steps">Next steps</a></li>
+<li><a href="#what-i-would-tell-someone-starting" id="toc-what-i-would-tell-someone-starting">What I would tell someone starting</a></li>
+</ul>
+</nav>
+<p>I have a very large tree, and I wanted a box strapped to it that throws faint red laser dots up into the canopy and makes them dance. This page is about how I built it: just me, one Claude Code session, two days, and no code typed by hand. It covers the firmware, the circuit board, the 3D-printed parts and a phone control panel.</p>
+<p>I wrote it for people learning to build things with AI. It shows my prompts as I typed them, the questions Claude asked back, which decisions were mine and which were Claude’s, what the reviews caught, what went wrong, and what it cost.</p>
+<h2 id="what-it-is">What it is</h2>
+<ul>
+<li><strong>The tree:</strong> my ice cream bean tree, about 10 m high and 30 m wide, dense enough to make its own shade.</li>
+<li><strong>The effect:</strong> eight red dots moving over the underside of the canopy, seen from the trunk looking up.</li>
+<li><strong>How:</strong> eight fixed laser modules (635 nm, rated 0.5 mW each, about a tenth of an ordinary laser pointer) shine onto one small head covered in mirror tiles. Two small stepper motors pan and tilt the head. Each tile sits at a different angle, so one motor movement sends every dot along its own path.</li>
+<li><strong>Brains:</strong> an ESP32 running ESP-IDF firmware, controlled over Bluetooth, WiFi off.</li>
+<li><strong>Power:</strong> a 12 V mains adapter for now. Solar was in my first prompt and is deferred.</li>
+<li><strong>Safety:</strong> a mask ring on the lid sets the lowest angle a beam can leave (25° or 15° above the lid). The lasers are only lit while the firmware is alive and the head is confirmed moving, and a separate hardware circuit cuts them if the processor stops.</li>
+</ul>
+<h2 id="pictures">Pictures</h2>
+<div class="wide pair" style="grid-template-columns:1.22fr 1fr">
+<figure><img src="img/enclosure-cutaway.png" alt="The enclosure cut in half"><figcaption>The enclosure cut in half. Lasers (purple) on a ring aim down at the mirror head (blue). Electronics sit at the bottom under a drip hood.</figcaption></figure>
+<div style="display:grid;gap:1rem;align-content:start">
+<figure><img src="img/lid-beams-25.png" alt="Top of the unit with the 25 degree mask ring"><figcaption>The top of the unit with the 25° mask ring (red) and traced beams.</figcaption></figure>
+<figure><img src="img/lid-beams-15.png" alt="Top of the unit with the 15 degree mask ring"><figcaption>The same with the 15° ring: a larger opening, so beams can leave lower and reach further out.</figcaption></figure>
+</div>
+</div>
+
+<div class="wide pair" id="mount-pictures">
+<figure><img src="img/on-trunk.png" alt="The unit strapped to the trunk"><figcaption>On the trunk: a saddle (blue) held by two straps, and a two-axis toothed joint (orange) to level the box.</figcaption></figure>
+<figure><img src="img/on-branch.png" alt="The unit beside a horizontal side branch"><figcaption>Beside a side branch, using a second saddle turned 90°. The bracket at the bottom of the box takes a safety cord.</figcaption></figure>
+</div>
+
+<div class="wide pair">
+<figure><img src="img/mount-close.png" alt="Close-up of the mount"><figcaption>The mount without the box. Each joint locks on teeth and one M6 bolt.</figcaption></figure>
+<figure><img src="img/slicer-bed.png" alt="Printed parts on the slicer bed"><figcaption>Five of the mechanism parts on the 256 mm print bed in OrcaSlicer: pan base, mirror head, pan collar, tilt cradle and yoke.</figcaption></figure>
+</div>
+
+<div class="wide pair">
+<figure><img src="img/board-top-labelled.png" alt="Circuit board, top side, labelled"><figcaption>The circuit board, 70 × 90 mm, all through-hole for hand soldering.</figcaption></figure>
+<figure><img src="img/board-bottom.png" alt="Circuit board, bottom side"><figcaption>Bottom side. One via on the whole board.</figcaption></figure>
+</div>
+
+<div class="wide">
+<div class="sheet">
+<div class="blocks">
+<div class="row">
+<a href="img/schematic-power.png" style="flex:1.554 1 0"><img src="img/schematic-power.png" alt="Schematic: power"></a>
+<a href="img/schematic-controller.png" style="flex:1.997 1 0"><img src="img/schematic-controller.png" alt="Schematic: controller and sensors"></a>
+</div>
+<div class="row">
+<a href="img/schematic-steppers.png" style="flex:0.722 1 0"><img src="img/schematic-steppers.png" alt="Schematic: stepper drivers"></a>
+<a href="img/schematic-lasers.png" style="flex:2.205 1 0"><img src="img/schematic-lasers.png" alt="Schematic: lasers and the dead-man circuit"></a>
+</div>
+</div>
+<a class="phone" href="img/app.png" style="flex:0.458 1 0"><img src="img/app.png" alt="The phone control panel"></a>
+</div>
+<figcaption>The schematic, generated from a script, in its four blocks, and the phone control panel (shown disconnected). Click a picture for full size.</figcaption>
+</div>
+<h2 id="the-first-prompt">The first prompt</h2>
+<p>I typed exactly this, typos included:</p>
+<div class="prompt">
+<p><span class="who">Me</span></p>
+<p>I want to acreate a “dancing” laser device to project on a huge tree I have. I want to use red lasers like/from laser pointers, and have them “Dance” around the tree using motors or motorised mirrors. And I want it solar charged if possible.</p>
+</div>
+<p>Claude did not start building. It replied with what it understood and one question:</p>
+<div class="claude">
+<p><span class="who">Claude</span></p>
+<p>The biggest open question is the effect itself, because it decides the motors, the number of lasers and the whole mechanical design: when you picture standing in front of the tree at night with this running, what do you see?</p>
+</div>
+<h2 id="the-questions-claude-asked">The questions Claude asked</h2>
+<p>About the first two hours were a conversation, one question at a time. A sample:</p>
+<table>
+<thead>
+<tr>
+<th>Claude asked</th>
+<th>I answered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When you picture standing in front of the tree at night with this running, what do you see?</td>
+<td><span class="typed">I want a really low power one, and if it misses the tree it will hit the sky … it is very large (10m high, 30m wide), and VERY dense.</span></td>
+</tr>
+<tr>
+<td>Where are people when this is running, and what do you want them to see?</td>
+<td><span class="typed">I want them from the truvk up</span></td>
+</tr>
+<tr>
+<td>Which of these is closest to what you pictured: A, B, or something else? (fixed lasers on a moving mirror, or moving lasers)</td>
+<td><span class="typed">A. or B if we make the miror move to do some dances.</span></td>
+</tr>
+<tr>
+<td>How do you want to control it once it is on the tree? Does your home WiFi reach the trunk?</td>
+<td><span class="typed">We can turn off the wifi. I’ll flash it if needed at the computer.</span></td>
+</tr>
+<tr>
+<td>Mains is at the tree: which do you want to build first, mains or solar?</td>
+<td><span class="typed">LEts start with powered only … then we’ll add he solar later</span></td>
+</tr>
+<tr>
+<td>Do you approve the design as written?</td>
+<td><span class="typed">Can you show me a visual representation of the device for me to approve as well?</span></td>
+</tr>
+</tbody>
+</table>
+<p>That last answer changed how the rest of the project ran. I am a visual person, and from then on every design step came with a picture: a mock-up in the browser, renders of each part, cutaways.</p>
+<p>Only one question in the whole project used a multiple-choice dialog (whether the GitHub repository should be public). Everything else was asked in plain text.</p>
+<h2 id="prompts-that-changed-the-project">Prompts that changed the project</h2>
+<p>I sent 90 messages in total. Fourteen of those were one-click suggestions offered by Claude Code, such as “show me the drip hood when the fix is done”. These are the ones that changed what got built:</p>
+<table>
+<thead>
+<tr>
+<th>My prompt</th>
+<th>What it changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="typed">If it is ESP32, shouldn’t we use ESP-IDF for it?</span></td>
+<td>The firmware framework.</td>
+</tr>
+<tr>
+<td><span class="typed">We can add a motion sensor to the mirrors to see they are moving.</span></td>
+<td>An accelerometer on the head became part of the safety design: lasers stay off unless the head is confirmed moving.</td>
+</tr>
+<tr>
+<td><span class="typed">As for the clar window, I rather not 3d print it, and use a PC window instead, as printing isn’t good optically</span></td>
+<td>A bought polycarbonate window.</td>
+</tr>
+<tr>
+<td><span class="typed">Approved with a few comments: 1. I want to allow a dusk to dawn option … 2. I also want electronics schematics</span></td>
+<td>A new show mode, and a schematic generated from code.</td>
+</tr>
+<tr>
+<td><span class="typed">And use FreeCAD</span></td>
+<td>The CAD tool. Every part is a Python script that FreeCAD runs.</td>
+</tr>
+<tr>
+<td><span class="typed">And can you also include a PCB for the electronics? I rather get one manufactured</span></td>
+<td>A whole new piece of work: a designed circuit board.</td>
+</tr>
+<tr>
+<td><span class="typed">PCB plan approved, go subagent-driven. But please optimize the laypout, not just automatic. And I prefer an inline fuse</span></td>
+<td>The board was routed from planned coordinates. The first layout had 58 crossing connections; the final board has one via.</td>
+</tr>
+<tr>
+<td><span class="typed">Why not make it a simple PWA app so it works on both android and iphone?</span></td>
+<td>Overturned Claude’s plan to use a generic Bluetooth app.</td>
+</tr>
+<tr>
+<td><span class="typed">Your decision about the blind is fine, and I want as much of the show to be seen</span></td>
+<td>A standing rule for the remaining design choices.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-the-work-was-organised">How the work was organised</h2>
+<p>Claude Code ran with the <em>superpowers</em> plugin, which supplies the process. I did not have to invent it.</p>
+<ol type="1">
+<li><strong>Design conversation.</strong> Questions until the idea was clear, then a written design document that I approved.</li>
+<li><strong>A plan per piece of work.</strong> Each plan is a list of tasks with exact file names, interfaces and tests. There were three: firmware and electronics, the circuit board, the printed parts.</li>
+<li><strong>One builder agent per task.</strong> A fresh agent gets only that task’s brief. It writes the tests first, then the code, then reports.</li>
+<li><strong>One reviewer agent per task.</strong> A different fresh agent checks the result against the brief and tries to break it. Findings go back to the builder. This repeats, five rounds at most.</li>
+<li><strong>A final review of the whole branch</strong> on the most capable model, then I chose how to merge.</li>
+<li><strong>A ledger file</strong> records every step, so the main session can pick up after its memory is compacted. That happened four times.</li>
+</ol>
+<p>The main session wrote almost no code. Its job was to brief agents, read their reports, rule on disagreements and talk to me.</p>
+<p>The design documents from the project:</p>
+<ul>
+<li>The design: 347 lines, covering intent, safety, optics, power and what is left to the builder.</li>
+<li>Three plans: 566, 362 and 594 lines.</li>
+<li>The control panel’s design: one page.</li>
+</ul>
+<h2 id="what-the-reviews-caught">What the reviews caught</h2>
+<p>This is the part that justifies the method. Every item below had passed its builder’s own tests.</p>
+<h3 id="firmware">Firmware</h3>
+<ul>
+<li>A failed homing did not always lock the lasers out. This was rated critical.</li>
+<li>A remote “show on” during a show reset the nightly retry budget. Also critical.</li>
+<li>The wiring document had the hall sensor’s pins in the wrong order.</li>
+<li>A bus error reset the counter that detects a frozen motion sensor, which hid the fault.</li>
+</ul>
+<h3 id="circuit-board">Circuit board</h3>
+<ul>
+<li>The silkscreen did not name the chips. Two different chips fit the same 16-pin socket, so one could have been fitted in the other’s place.</li>
+</ul>
+<h3 id="printed-parts">Printed parts</h3>
+<ul>
+<li>The mirror yoke hung on the motor shaft tip with half a millimetre of slop. It now rides on a ball bearing.</li>
+<li>Water running down the motor wires would have dripped onto the circuit board. This took three rounds, and produced a separate floor plate and a drip hood with a spout.</li>
+<li>A cable anchor was drawn in the script and then cut away by a later operation. The check for it passed anyway, because it tested the parameter and not the solid.</li>
+<li>The lid fitted the body in eight positions. In seven of them the trunk-side shade faced the wrong way.</li>
+<li>The eye-safety check passed a mask ring whose opening was slightly too large, with a true floor of 24.93° against a 25° limit.</li>
+</ul>
+<p>The same lesson came up in all three areas: a check that reads the design’s own numbers proves nothing. The reviewers kept asking for checks that measure the built thing.</p>
+<h2 id="what-claude-got-wrong">What Claude got wrong</h2>
+<ul>
+<li><strong>Capacitor size:</strong> the board plan gave a capacitor’s size as 5 × 20 mm. Those are fuse dimensions.</li>
+<li><strong>A misquoted clearance:</strong> it told me the tightest gap on the board was 0.355 mm. The real figure was 0.263 mm, and it corrected itself.</li>
+<li><strong>Bed size:</strong> the printed-parts plan assumed a 235 mm print bed. Mine is 256 mm. The limit was raised mid-build.</li>
+<li><strong>No app:</strong> it first designed for no custom phone app. I wanted one.</li>
+<li><strong>A stale agent:</strong> one background agent sat for almost five hours with a stale status. I noticed, not Claude.</li>
+<li><strong>A bad screenshot:</strong> it took a screenshot of the control panel by opening the file directly, where the browser blocks the script, and reported missing buttons that were not missing.</li>
+<li><strong>A regression in a fix:</strong> the firmware’s final round of fixes introduced one regression, which was then repaired.</li>
+</ul>
+<h2 id="who-decided-what">Who decided what</h2>
+<h3 id="decisions-i-made">Decisions I made</h3>
+<ul>
+<li>The effect: faint dots, seen from the trunk looking up.</li>
+<li>Mirrors that move, lasers that stay fixed.</li>
+<li>Bluetooth, WiFi off, ESP-IDF.</li>
+<li>A bought window instead of a printed one.</li>
+<li>Mains first, solar later.</li>
+<li>Replaceable mask rings for two beam angles.</li>
+<li>A dusk-to-dawn mode, and a real schematic.</li>
+<li>FreeCAD.</li>
+<li>A manufactured board: through-hole, hand-soldered, the ESP32 connected by cables so any model fits, the power converter off the board, uncertain parts in sockets.</li>
+<li>An inline fuse.</li>
+<li>A bought ball bearing for the pan joint, and its fit tolerance.</li>
+<li>The print size limit.</li>
+<li>A phone app, Android only, simple.</li>
+<li>A private project repository and this public page.</li>
+</ul>
+<h3 id="decisions-claude-made-on-its-own">Decisions Claude made on its own</h3>
+<p>Each was recorded with the reason and what it costs if wrong.</p>
+<ul>
+<li>Eight lasers, and the wavelength.</li>
+<li>The motors (28BYJ-48 geared steppers).</li>
+<li>A four-hour default show from dusk.</li>
+<li>A phone cannot clear a safety lockout; only the USB console can.</li>
+<li>The aiming mode lights one laser at a time, from the console only, for 60 seconds at most.</li>
+<li>After a crash, the device stays dark until the next dusk.</li>
+<li>Extra decoupling capacitors on the board.</li>
+<li>Routing the board by hand when the automatic router would not start.</li>
+<li>One stop block with two faces instead of two posts for the pan limit.</li>
+<li>A separate bolted floor plate in the enclosure.</li>
+<li>The trunk-side shade widened from 100° to 150°. I later confirmed this one.</li>
+</ul>
+<p>Claude listed its own calls back to me at the end of each piece of work, so I could overrule them.</p>
+<h2 id="the-numbers-so-far">The numbers so far</h2>
+<h3 id="time">Time</h3>
+<ul>
+<li>Two calendar days.</li>
+<li>About 31 hours of activity, counting agents working in the background while I was away.</li>
+</ul>
+<h3 id="people-and-agents">People and agents</h3>
+<ul>
+<li>90 messages from me, 14 of them suggestions from Claude Code that I accepted.</li>
+<li>76 agents dispatched: 27 builders, 48 reviewers, one early design check.</li>
+<li>Claude Fable 5.2 ran the main session and the final reviews. Claude Opus 5.5 and Claude Sonnet 5.5 did most of the building and reviewing (40 and 31 agents). Claude Haiku 5.5 did two small jobs.</li>
+</ul>
+<h3 id="review-rounds">Review rounds</h3>
+<div class="numbers">
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>First reviews</th>
+<th>Re-reviews</th>
+<th>Fix rounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firmware</td>
+<td>13</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Circuit board</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Printed parts (so far)</td>
+<td>8</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Control panel</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The firmware and board counts are reconstructed from the session log, because their ledgers were deleted when those pieces were merged.</p>
+<h3 id="output">Output</h3>
+<ul>
+<li>74 commits.</li>
+<li>Firmware: 6,743 lines, nearly half of it tests.</li>
+<li>Board and schematic scripts: 5,502 lines.</li>
+<li>CAD scripts: 13,356 lines.</li>
+<li>Control panel: 551 lines.</li>
+<li>About 250 automated tests.</li>
+</ul>
+<h3 id="tokens">Tokens</h3>
+<div class="numbers">
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Output</th>
+<th>Written to cache</th>
+<th>Read from cache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fable 5.2</td>
+<td>0.70 M</td>
+<td>2.3 M</td>
+<td>136 M</td>
+</tr>
+<tr>
+<td>Opus 5.5</td>
+<td>6.9 M</td>
+<td>25.2 M</td>
+<td>582 M</td>
+</tr>
+<tr>
+<td>Sonnet 5.5</td>
+<td>0.34 M</td>
+<td>2.1 M</td>
+<td>17.7 M</td>
+</tr>
+<tr>
+<td>Haiku 5.5</td>
+<td>0.01 M</td>
+<td>0.1 M</td>
+<td>0.3 M</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Almost everything the models read came from cache: each agent re-reads its own context on every step, which is why the last column is so large.</p>
+<h3 id="cost">Cost</h3>
+<ul>
+<li><strong>What I actually paid:</strong> a $100 per month Claude plan, with nothing bought on top.</li>
+<li><strong>At pay-per-token prices:</strong> about $379 at my last reading of Claude Code’s status line, on the morning of the second day. Token use grew by roughly a third after that.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<p>The firmware has had its first run on real hardware: flashed to a bare ESP32 board, it booted, paired securely with my Android phone, and stored a setting I sent over Bluetooth. With no sensors attached it kept the lasers dark, as designed. Everything else is still ahead.</p>
+<ol type="1">
+<li><strong>Order the circuit board</strong> and solder it.</li>
+<li><strong>Print the test coupons first,</strong> then the parts. The parts pass geometric checks, which is not the same as fitting together.</li>
+<li><strong>Run the bench checklist</strong> with motors, lasers and sensors connected. It covers each function step by step.</li>
+<li><strong>Use the control panel on the real device.</strong> Its byte format is tested against the firmware’s, and the Bluetooth link works from a generic test app; the panel itself has not talked to the board yet.</li>
+<li><strong>Measure the laser power</strong> with a power meter. Until then it is “as rated by the seller”.</li>
+<li><strong>Mount it in the tree,</strong> level it, and check the level again after the first warm month.</li>
+</ol>
+<h2 id="what-i-would-tell-someone-starting">What I would tell someone starting</h2>
+<ul>
+<li>Let it ask questions first. The design conversation was two hours, and most later decisions trace back to it.</li>
+<li>Ask to see things. The pictures caught problems the text did not.</li>
+<li>Pay for the reviewers. More agents reviewed than built, and nearly every serious problem was found by a reviewer, not a builder.</li>
+<li>Read the list of decisions it made for you.</li>
+<li>Passing tests is not working hardware.</li>
+</ul>
+</main>
+<footer><p>Claude drafted this page from the session records and the git history, and I edited it. The project’s code is private; the <a href="app/">control panel</a> is public.</p></footer>
+</body>
+</html>

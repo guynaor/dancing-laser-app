@@ -1,0 +1,100 @@
+:root {
+  --canopy: #10231c; --deep: #0a1712; --paper: #edf0e4; --ink: #15251d;
+  --moss: #56705c; --laser: #f0321e; --laser-ink: #b3260f; --blue: #2e3f9e;
+  --rule: #c9d1bd; --measure: 68ch;
+  --serif: "Frank Ruhl Libre", "David Libre", Georgia, serif;
+  --sans: "Assistant", "Segoe UI", system-ui, sans-serif;
+  --typed: "Courier Prime", "Courier New", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: hidden; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--blue); text-underline-offset: 0.15em; }
+a:focus-visible { outline: 3px solid var(--laser); outline-offset: 3px; }
+
+/* The canopy: the one loud thing on the page. */
+.canopy { position: relative; background: radial-gradient(120% 90% at 50% 110%, #1c3a2c 0%, var(--canopy) 45%, var(--deep) 100%); color: var(--paper); overflow: hidden; min-height: min(78vh, 640px); display: flex; flex-direction: column; }
+.dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+.branches path { stroke: #07110d; stroke-width: 26; opacity: 0.75; }
+.branches path:nth-child(n+3) { stroke-width: 12; }
+.laser circle { fill: var(--laser); }
+.laser circle:first-child { opacity: 0.85; }
+.laser g { animation: dance 16s ease-in-out infinite; }
+@keyframes dance {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(var(--ax), var(--ay)); }
+  50% { transform: translate(var(--bx), var(--by)); }
+  75% { transform: translate(var(--cx), var(--cy)); }
+}
+@media (prefers-reduced-motion: reduce) { .laser g { animation: none; } }
+.topbar { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1rem, 4vw, 3rem); font-weight: 600; }
+.topbar a { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgb(237 240 228 / 0.45); padding-bottom: 0.1em; }
+.topbar a:hover { border-bottom-color: var(--laser); }
+.hero { position: relative; z-index: 1; margin-top: auto; padding: 3rem clamp(1rem, 4vw, 3rem) 3.2rem; max-width: 56rem; }
+h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(2.9rem, 9vw, 6.2rem); line-height: 0.98; margin: 0 0 1.1rem; letter-spacing: -0.01em; }
+.lede { font-size: clamp(1.1rem, 2.2vw, 1.4rem); line-height: 1.45; margin: 0; max-width: 40ch; color: #d6dfcd; }
+
+main { display: grid; grid-template-columns: 1fr min(var(--measure), 100% - 2rem) 1fr; padding: 2.4rem 0 4rem; }
+main > * { grid-column: 2; min-width: 0; }
+h2 { font-family: var(--serif); font-weight: 700; font-size: 1.95rem; line-height: 1.15; margin: 3.4rem 0 0.9rem; }
+h3 { font-family: var(--sans); font-weight: 700; font-size: 1.08rem; margin: 1.9rem 0 0.4rem; }
+p, ul, ol { margin: 0 0 1rem; }
+ul, ol { padding-inline-start: 1.3rem; }
+li { margin-bottom: 0.3rem; }
+strong { font-weight: 700; }
+
+.draft { background: #fff7c9; border-inline-start: 5px solid #d8b400; padding: 0.7rem 1rem; font-size: 0.92rem; }
+.contents { border-block: 1px solid var(--rule); padding: 1rem 0 0.6rem; margin: 1.6rem 0 2rem; }
+.contents h2 { font-family: var(--sans); font-size: 1rem; margin: 0 0 0.5rem; color: var(--moss); }
+.contents ul { list-style: none; padding: 0; columns: 2; column-gap: 2rem; font-weight: 600; }
+.contents ul ul { display: none; }
+
+/* Red is me, blue is Claude. Quoted words keep their own language and direction. */
+.prompt, .claude { margin: 1.3rem 0; padding: 0.2rem 1.1rem; border-inline-start: 5px solid var(--laser); }
+.prompt p, .claude p { margin: 0.5rem 0; }
+.prompt { font-family: var(--typed); font-size: 0.98rem; line-height: 1.55; }
+.claude { border-inline-start-color: var(--blue); font-family: var(--serif); font-weight: 500; font-size: 1.12rem; line-height: 1.5; }
+.who { font-family: var(--sans); font-weight: 700; font-size: 0.85rem; color: var(--moss); }
+.prompt .who { color: var(--laser-ink); }
+.claude .who { color: var(--blue); }
+.typed { font-family: var(--typed); font-size: 0.93em; }
+[dir="ltr"] { unicode-bidi: isolate; }
+.prompt[dir="ltr"], .claude[dir="ltr"] { text-align: left; }
+
+.tofill { border: 1.5px dashed var(--moss); padding: 0.7rem 1rem; color: var(--moss); font-size: 0.95rem; margin: 1.3rem 0; }
+.tofill p:last-child, .tofill ul:last-child { margin-bottom: 0; }
+
+table { border-collapse: collapse; width: 100%; margin: 1.2rem 0 1.6rem; font-size: 0.93rem; line-height: 1.45; }
+th, td { text-align: start; vertical-align: top; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+td:first-child, th:first-child { padding-inline-start: 0; }
+.numbers td:not(:first-child), .numbers th:not(:first-child) { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+
+/* Pictures break out of the reading column. */
+main > .wide { grid-column: 1 / -1; width: min(100% - 2rem, 1080px); justify-self: center; margin-block: 1.6rem 2rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+figure { margin: 0; }
+figure img, .sheet img { background: #fff; border: 1px solid var(--rule); width: 100%; }
+figcaption { font-size: 0.88rem; color: var(--moss); padding-top: 0.45rem; line-height: 1.4; }
+.sheet { display: flex; gap: 0.6rem; align-items: flex-start; direction: ltr; }
+.sheet .blocks { flex: 1.6 1 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.sheet .row { display: flex; gap: 0.6rem; }
+.sheet a { display: block; }
+.wide > figcaption { padding-top: 0.6rem; }
+.sheet .phone img { background: #0f1419; }
+
+footer { background: var(--canopy); color: #d6dfcd; padding: 2rem 1rem; font-size: 0.9rem; }
+footer p { max-width: var(--measure); margin: 0 auto; }
+footer a { color: var(--paper); }
+
+@media (max-width: 720px) {
+  html { font-size: 106%; }
+  .pair { grid-template-columns: 1fr; }
+  .sheet { flex-direction: column; }
+  .sheet .phone { max-width: 260px; }
+  .contents ul { columns: 1; }
+  main > table, .numbers { display: block; overflow-x: auto; }
+  th, td { padding: 0.45rem 0.5rem; }
+}

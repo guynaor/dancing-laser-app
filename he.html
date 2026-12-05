@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לייזר רוקד</title>
+<meta name="description" content="איך אדם אחד בנה מקרן לייזר לעץ בעזרת Claude Code ביומיים, כולל הפרומפטים, ההחלטות, הביקורות והעלות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="canopy">
+  <nav class="topbar" aria-label="האתר">
+    <a class="panel-link" href="app/">לוח הבקרה</a>
+    <a class="lang" href="index.html" lang="en" hreflang="en">English</a>
+  </nav>
+  <svg class="dots" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="glow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <g class="branches" fill="none" stroke-linecap="round">
+      <path d="M600 600 C590 470 610 380 560 300 C520 236 430 210 330 150"/>
+      <path d="M600 600 C612 480 640 400 720 330 C800 262 900 250 1010 170"/>
+      <path d="M572 330 C540 250 560 170 520 60"/>
+      <path d="M700 350 C760 270 760 190 820 70"/>
+      <path d="M430 215 C340 240 250 230 130 280"/>
+      <path d="M900 262 C990 290 1070 280 1170 330"/>
+    </g>
+    <g class="laser">
+      <g style="--ax:46px;--ay:-30px;--bx:-20px;--by:-58px;--cx:-52px;--cy:14px"><circle cx="250" cy="170" r="13" filter="url(#glow)"/><circle cx="250" cy="170" r="4.5"/></g>
+      <g style="--ax:-38px;--ay:-44px;--bx:30px;--by:-70px;--cx:58px;--cy:-10px"><circle cx="385" cy="232" r="13" filter="url(#glow)"/><circle cx="385" cy="232" r="4.5"/></g>
+      <g style="--ax:60px;--ay:18px;--bx:24px;--by:-52px;--cx:-34px;--cy:-28px"><circle cx="540" cy="120" r="13" filter="url(#glow)"/><circle cx="540" cy="120" r="4.5"/></g>
+      <g style="--ax:-56px;--ay:22px;--bx:-70px;--by:-30px;--cx:-12px;--cy:-60px"><circle cx="690" cy="230" r="13" filter="url(#glow)"/><circle cx="690" cy="230" r="4.5"/></g>
+      <g style="--ax:28px;--ay:-62px;--bx:74px;--by:-24px;--cx:40px;--cy:36px"><circle cx="820" cy="140" r="13" filter="url(#glow)"/><circle cx="820" cy="140" r="4.5"/></g>
+      <g style="--ax:-30px;--ay:-48px;--bx:-78px;--by:10px;--cx:-44px;--cy:-46px"><circle cx="985" cy="236" r="13" filter="url(#glow)"/><circle cx="985" cy="236" r="4.5"/></g>
+      <g style="--ax:52px;--ay:40px;--bx:10px;--by:46px;--cx:-48px;--cy:30px"><circle cx="1060" cy="110" r="13" filter="url(#glow)"/><circle cx="1060" cy="110" r="4.5"/></g>
+      <g style="--ax:-64px;--ay:-12px;--bx:-36px;--by:-40px;--cx:26px;--cy:30px"><circle cx="118" cy="252" r="13" filter="url(#glow)"/><circle cx="118" cy="252" r="4.5"/></g>
+    </g>
+  </svg>
+  <div class="hero">
+    <h1>לייזר רוקד</h1>
+    <p class="lede">שמונה נקודות אדומות חלשות שרוקדות בצמרת של עץ גדול מאוד, ואיך בניתי את המכשיר שיוצר אותן עם Claude Code ביומיים, בלי להקליד שורת קוד אחת.</p>
+  </div>
+</header>
+<main>
+
+<nav class="contents" aria-label="בעמוד הזה">
+<h2>בעמוד הזה</h2>
+<ul>
+<li><a href="#מה-זה" id="toc-מה-זה">מה זה</a></li>
+<li><a href="#תמונות" id="toc-תמונות">תמונות</a></li>
+<li><a href="#הפרומפט-הראשון" id="toc-הפרומפט-הראשון">הפרומפט הראשון</a></li>
+<li><a href="#השאלות-שclaude-שאל" id="toc-השאלות-שclaude-שאל">השאלות ש־Claude שאל</a></li>
+<li><a href="#פרומפטים-ששינו-את-הפרויקט" id="toc-פרומפטים-ששינו-את-הפרויקט">פרומפטים ששינו את הפרויקט</a></li>
+<li><a href="#איך-העבודה-אורגנה" id="toc-איך-העבודה-אורגנה">איך העבודה אורגנה</a></li>
+<li><a href="#מה-תפסו-הביקורות" id="toc-מה-תפסו-הביקורות">מה תפסו הביקורות</a></li>
+<li><a href="#במה-claude-טעה" id="toc-במה-claude-טעה">במה Claude טעה</a></li>
+<li><a href="#מי-החליט-מה" id="toc-מי-החליט-מה">מי החליט מה</a></li>
+<li><a href="#המספרים-עד-עכשיו" id="toc-המספרים-עד-עכשיו">המספרים עד עכשיו</a></li>
+<li><a href="#הצעדים-הבאים" id="toc-הצעדים-הבאים">הצעדים הבאים</a></li>
+<li><a href="#מה-הייתי-אומר-למי-שמתחיל" id="toc-מה-הייתי-אומר-למי-שמתחיל">מה הייתי אומר למי שמתחיל</a></li>
+</ul>
+</nav>
+<p>יש לי עץ גדול מאוד, ורציתי קופסה שקשורה אליו ומקרינה נקודות לייזר אדומות חלשות אל תוך הצמרת וגורמת להן לרקוד. העמוד הזה מספר איך בניתי אותה: רק אני, סשן אחד של Claude Code, יומיים, ואף שורת קוד שהוקלדה ביד. הוא מכסה את הקושחה, את המעגל המודפס, את החלקים בהדפסת תלת־ממד ואת לוח הבקרה בטלפון.</p>
+<p>כתבתי אותו בשביל אנשים שלומדים לבנות דברים בעזרת בינה מלאכותית. יש בו הפרומפטים שלי כפי שהקלדתי אותם, השאלות ש־Claude שאל בחזרה, אילו החלטות היו שלי ואילו של Claude, מה תפסו הביקורות, מה השתבש וכמה זה עלה.</p>
+<h2 id="מה-זה">מה זה</h2>
+<ul>
+<li><strong>העץ:</strong> עץ שעועית הגלידה שלי, בגובה כ־10 מטר וברוחב כ־30 מטר, צפוף מספיק כדי ליצור צל משלו.</li>
+<li><strong>האפקט:</strong> שמונה נקודות אדומות שנעות על הצד התחתון של הצמרת, כשמסתכלים מהגזע כלפי מעלה.</li>
+<li><strong>איך:</strong> שמונה מודולי לייזר קבועים (635 ננומטר, 0.5 מיליוואט כל אחד לפי היצרן, בערך עשירית מסמן לייזר רגיל) מאירים על ראש קטן אחד שמכוסה באריחי מראה. שני מנועי צעד קטנים מסובבים ומטים את הראש. כל אריח יושב בזווית אחרת, כך שתנועה אחת של מנוע שולחת כל נקודה במסלול משלה.</li>
+<li><strong>המוח:</strong> ESP32 שמריץ קושחה ב־ESP-IDF, נשלט ב־Bluetooth, עם WiFi כבוי.</li>
+<li><strong>חשמל:</strong> בינתיים ספק 12 וולט מהרשת. אנרגיה סולרית הופיעה בפרומפט הראשון שלי ונדחתה לשלב מאוחר יותר.</li>
+<li><strong>בטיחות:</strong> טבעת מסכה על המכסה קובעת את הזווית הנמוכה ביותר שבה קרן יכולה לצאת (25° או 15° מעל המכסה). הלייזרים דולקים רק כשהקושחה חיה והראש מאומת כנע, ומעגל חומרה נפרד מכבה אותם אם המעבד נעצר.</li>
+</ul>
+<h2 id="תמונות">תמונות</h2>
+<div class="wide pair" style="grid-template-columns:1.22fr 1fr">
+<figure><img src="img/enclosure-cutaway.png" alt="המארז חתוך לשניים"><figcaption>המארז חתוך לשניים. הלייזרים (סגול) יושבים על טבעת ומכוונים למטה אל ראש המראות (כחול). האלקטרוניקה בתחתית, מתחת לגגון טפטוף.</figcaption></figure>
+<div style="display:grid;gap:1rem;align-content:start">
+<figure><img src="img/lid-beams-25.png" alt="החלק העליון עם טבעת מסכה של 25 מעלות"><figcaption>החלק העליון של היחידה עם טבעת המסכה של 25° (אדום) וקרניים משורטטות.</figcaption></figure>
+<figure><img src="img/lid-beams-15.png" alt="החלק העליון עם טבעת מסכה של 15 מעלות"><figcaption>אותו דבר עם טבעת של 15°: פתח גדול יותר, כך שקרניים יכולות לצאת נמוך יותר ולהגיע רחוק יותר.</figcaption></figure>
+</div>
+</div>
+
+<div class="wide pair" id="mount-pictures">
+<figure><img src="img/on-trunk.png" alt="המכשיר קשור לגזע"><figcaption>על הגזע: אוכף (כחול) שמוחזק בשתי רצועות, ומפרק משונן בשני צירים (כתום) לפילוס הקופסה.</figcaption></figure>
+<figure><img src="img/on-branch.png" alt="המכשיר לצד ענף אופקי"><figcaption>לצד ענף צדדי, עם אוכף שני שמסובב ב־90°. הזיז בתחתית הקופסה מיועד לחבל ביטחון.</figcaption></figure>
+</div>
+
+<div class="wide pair">
+<figure><img src="img/mount-close.png" alt="תקריב של המתקן"><figcaption>המתקן בלי הקופסה. כל מפרק ננעל על שיניים ובורג M6 אחד.</figcaption></figure>
+<figure><img src="img/slicer-bed.png" alt="חלקים מודפסים על משטח ההדפסה בתוכנת החיתוך"><figcaption>חמישה מחלקי המנגנון על משטח ההדפסה (256 מ״מ) ב־OrcaSlicer: בסיס הסבסוב, ראש המראות, טבעת הסבסוב, עריסת ההטיה והעול.</figcaption></figure>
+</div>
+
+<div class="wide pair">
+<figure><img src="img/board-top-labelled.png" alt="המעגל המודפס, צד עליון, עם תוויות"><figcaption>המעגל המודפס, 70 × 90 מ"מ, כולו רכיבי חור־עובר להלחמה ידנית.</figcaption></figure>
+<figure><img src="img/board-bottom.png" alt="המעגל המודפס, צד תחתון"><figcaption>הצד התחתון. מעבר (via) אחד בכל הלוח.</figcaption></figure>
+</div>
+
+<div class="wide">
+<div class="sheet">
+<div class="blocks">
+<div class="row">
+<a href="img/schematic-power.png" style="flex:1.554 1 0"><img src="img/schematic-power.png" alt="סכמה: חשמל"></a>
+<a href="img/schematic-controller.png" style="flex:1.997 1 0"><img src="img/schematic-controller.png" alt="סכמה: בקר וחיישנים"></a>
+</div>
+<div class="row">
+<a href="img/schematic-steppers.png" style="flex:0.722 1 0"><img src="img/schematic-steppers.png" alt="סכמה: דוחפי מנועי הצעד"></a>
+<a href="img/schematic-lasers.png" style="flex:2.205 1 0"><img src="img/schematic-lasers.png" alt="סכמה: לייזרים ומעגל dead-man"></a>
+</div>
+</div>
+<a class="phone" href="img/app.png" style="flex:0.458 1 0"><img src="img/app.png" alt="לוח הבקרה בטלפון"></a>
+</div>
+<figcaption>הסכמה החשמלית, שנוצרת מסקריפט, בארבעת חלקיה, ולוח הבקרה בטלפון (מוצג כשהוא לא מחובר). לחיצה על תמונה פותחת אותה בגודל מלא.</figcaption>
+</div>
+<h2 id="הפרומפט-הראשון">הפרומפט הראשון</h2>
+<p>הקלדתי בדיוק את זה, כולל שגיאות ההקלדה:</p>
+<div class="prompt" dir="ltr" lang="en">
+<p><span class="who">אני</span></p>
+<p>I want to acreate a “dancing” laser device to project on a huge tree I have. I want to use red lasers like/from laser pointers, and have them “Dance” around the tree using motors or motorised mirrors. And I want it solar charged if possible.</p>
+</div>
+<p>Claude לא התחיל לבנות. הוא ענה במה שהבין, ובשאלה אחת:</p>
+<div class="claude" dir="ltr" lang="en">
+<p><span class="who">Claude</span></p>
+<p>The biggest open question is the effect itself, because it decides the motors, the number of lasers and the whole mechanical design: when you picture standing in front of the tree at night with this running, what do you see?</p>
+</div>
+<p>בעברית: השאלה הפתוחה הגדולה ביותר היא האפקט עצמו, כי הוא קובע את המנועים, את מספר הלייזרים ואת כל התכנון המכני. כשאתה מדמיין את עצמך עומד מול העץ בלילה והמכשיר פועל, מה אתה רואה?</p>
+<h2 id="השאלות-שclaude-שאל">השאלות ש־Claude שאל</h2>
+<p>השעתיים הראשונות, בערך, היו שיחה, שאלה אחת בכל פעם. הנה דוגמה (השיחה התנהלה באנגלית; התשובות שלי מובאות כלשונן):</p>
+<table>
+<thead>
+<tr>
+<th>Claude שאל</th>
+<th>אני עניתי</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>כשאתה מדמיין את עצמך עומד מול העץ בלילה והמכשיר פועל, מה אתה רואה?</td>
+<td><span class="typed" dir="ltr" lang="en">I want a really low power one, and if it misses the tree it will hit the sky … it is very large (10m high, 30m wide), and VERY dense.</span></td>
+</tr>
+<tr>
+<td>איפה האנשים נמצאים כשזה פועל, ומה אתה רוצה שהם יראו?</td>
+<td><span class="typed" dir="ltr" lang="en">I want them from the truvk up</span></td>
+</tr>
+<tr>
+<td>מה הכי קרוב למה שדמיינת: א’, ב’, או משהו אחר? (לייזרים קבועים על מראה נעה, או לייזרים נעים)</td>
+<td><span class="typed" dir="ltr" lang="en">A. or B if we make the miror move to do some dances.</span></td>
+</tr>
+<tr>
+<td>איך תרצה לשלוט בו אחרי שהוא על העץ? ה־WiFi של הבית מגיע עד הגזע?</td>
+<td><span class="typed" dir="ltr" lang="en">We can turn off the wifi. I’ll flash it if needed at the computer.</span></td>
+</tr>
+<tr>
+<td>יש חשמל ליד העץ: מה לבנות קודם, חיבור לרשת או סולרי?</td>
+<td><span class="typed" dir="ltr" lang="en">LEts start with powered only … then we’ll add he solar later</span></td>
+</tr>
+<tr>
+<td>אתה מאשר את התכנון כפי שהוא כתוב?</td>
+<td><span class="typed" dir="ltr" lang="en">Can you show me a visual representation of the device for me to approve as well?</span></td>
+</tr>
+</tbody>
+</table>
+<p>התשובה האחרונה שינתה את האופן שבו התנהל כל שאר הפרויקט. אני אדם ויזואלי, ומאותו רגע כל שלב בתכנון הגיע עם תמונה: דגם בדפדפן, הדמיות של כל חלק, חתכים.</p>
+<p>רק שאלה אחת בכל הפרויקט נשאלה בתיבת בחירה מרובה (אם המאגר ב־GitHub יהיה ציבורי). כל השאר נשאלו בטקסט רגיל.</p>
+<h2 id="פרומפטים-ששינו-את-הפרויקט">פרומפטים ששינו את הפרויקט</h2>
+<p>שלחתי 90 הודעות בסך הכול. ארבע־עשרה מהן היו הצעות בלחיצה אחת ש־Claude Code הציע, כמו “show me the drip hood when the fix is done”. אלה ההודעות ששינו את מה שנבנה:</p>
+<table>
+<thead>
+<tr>
+<th>הפרומפט שלי</th>
+<th>מה הוא שינה</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="typed" dir="ltr" lang="en">If it is ESP32, shouldn’t we use ESP-IDF for it?</span></td>
+<td>את סביבת הפיתוח של הקושחה.</td>
+</tr>
+<tr>
+<td><span class="typed" dir="ltr" lang="en">We can add a motion sensor to the mirrors to see they are moving.</span></td>
+<td>מד תאוצה על הראש נעשה חלק מתכנון הבטיחות: הלייזרים כבויים כל עוד לא אומת שהראש נע.</td>
+</tr>
+<tr>
+<td><span class="typed" dir="ltr" lang="en">As for the clar window, I rather not 3d print it, and use a PC window instead, as printing isn’t good optically</span></td>
+<td>חלון פוליקרבונט קנוי.</td>
+</tr>
+<tr>
+<td><span class="typed" dir="ltr" lang="en">Approved with a few comments: 1. I want to allow a dusk to dawn option … 2. I also want electronics schematics</span></td>
+<td>מצב הפעלה חדש, וסכמה חשמלית שנוצרת מקוד.</td>
+</tr>
+<tr>
+<td><span class="typed" dir="ltr" lang="en">And use FreeCAD</span></td>
+<td>את כלי התיב”ם. כל חלק הוא סקריפט Python ש־FreeCAD מריץ.</td>
+</tr>
+<tr>
+<td><span class="typed" dir="ltr" lang="en">And can you also include a PCB for the electronics? I rather get one manufactured</span></td>
+<td>חלק עבודה חדש לגמרי: מעגל מודפס מתוכנן.</td>
+</tr>
+<tr>
+<td><span class="typed" dir="ltr" lang="en">PCB plan approved, go subagent-driven. But please optimize the laypout, not just automatic. And I prefer an inline fuse</span></td>
+<td>הלוח נותב לפי קואורדינטות מתוכננות. בפריסה הראשונה היו 58 חיבורים מצטלבים; בלוח הסופי יש מעבר אחד.</td>
+</tr>
+<tr>
+<td><span class="typed" dir="ltr" lang="en">Why not make it a simple PWA app so it works on both android and iphone?</span></td>
+<td>ביטל את התוכנית של Claude להשתמש באפליקציית Bluetooth כללית.</td>
+</tr>
+<tr>
+<td><span class="typed" dir="ltr" lang="en">Your decision about the blind is fine, and I want as much of the show to be seen</span></td>
+<td>כלל קבוע לשאר החלטות התכנון.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="איך-העבודה-אורגנה">איך העבודה אורגנה</h2>
+<p>Claude Code רץ עם התוסף <em>superpowers</em>, שמספק את התהליך. לא הייתי צריך להמציא אותו.</p>
+<ol type="1">
+<li><strong>שיחת תכנון.</strong> שאלות עד שהרעיון ברור, ואז מסמך תכנון כתוב שאישרתי.</li>
+<li><strong>תוכנית לכל חלק עבודה.</strong> כל תוכנית היא רשימת משימות עם שמות קבצים מדויקים, ממשקים ובדיקות. היו שלוש: קושחה ואלקטרוניקה, המעגל המודפס, החלקים המודפסים.</li>
+<li><strong>סוכן בונה אחד לכל משימה.</strong> סוכן חדש מקבל רק את התדריך של המשימה שלו. הוא כותב קודם את הבדיקות, אחר כך את הקוד, ואז מדווח.</li>
+<li><strong>סוכן מבקר אחד לכל משימה.</strong> סוכן חדש אחר בודק את התוצאה מול התדריך ומנסה לשבור אותה. הממצאים חוזרים לבונה. זה חוזר על עצמו, חמישה סבבים לכל היותר.</li>
+<li><strong>ביקורת סופית על כל הענף</strong> במודל החזק ביותר, ואז אני בחרתי איך למזג.</li>
+<li><strong>קובץ יומן</strong> מתעד כל צעד, כך שהסשן הראשי יכול להמשיך אחרי שהזיכרון שלו נדחס. זה קרה ארבע פעמים.</li>
+</ol>
+<p>הסשן הראשי כמעט לא כתב קוד. התפקיד שלו היה לתדרך סוכנים, לקרוא את הדוחות שלהם, להכריע במחלוקות ולדבר איתי.</p>
+<p>מסמכי התכנון של הפרויקט:</p>
+<ul>
+<li>התכנון: 347 שורות, על הכוונה, הבטיחות, האופטיקה, החשמל ומה נשאר לשיקול הבונה.</li>
+<li>שלוש תוכניות: 566, 362 ו־594 שורות.</li>
+<li>התכנון של לוח הבקרה: עמוד אחד.</li>
+</ul>
+<h2 id="מה-תפסו-הביקורות">מה תפסו הביקורות</h2>
+<p>זה החלק שמצדיק את השיטה. כל פריט כאן עבר את הבדיקות של הבונה שלו.</p>
+<h3 id="קושחה">קושחה</h3>
+<ul>
+<li>כישלון באיפוס הציר לא תמיד נעל את הלייזרים. הממצא דורג קריטי.</li>
+<li>פקודת “הפעל מופע” מרחוק בזמן מופע איפסה את מכסת הניסיונות הלילית. גם זה קריטי.</li>
+<li>במסמך החיווט, הפינים של חיישן ההול הופיעו בסדר שגוי.</li>
+<li>שגיאת תקשורת איפסה את המונה שמזהה חיישן תנועה תקוע, וכך הסתירה את התקלה.</li>
+</ul>
+<h3 id="המעגל-המודפס">המעגל המודפס</h3>
+<ul>
+<li>בהדפסה על הלוח לא נכתבו שמות השבבים. שני שבבים שונים מתאימים לאותו תושבת של 16 פינים, כך שאפשר היה להרכיב אחד במקום השני.</li>
+</ul>
+<h3 id="החלקים-המודפסים">החלקים המודפסים</h3>
+<ul>
+<li>מזלג המראה נתלה על קצה ציר המנוע עם חופש של חצי מילימטר. עכשיו הוא יושב על מיסב כדורי.</li>
+<li>מים שזורמים לאורך חוטי המנוע היו מטפטפים על המעגל. זה לקח שלושה סבבים, והוליד לוחית רצפה נפרדת וגגון טפטוף עם זרבובית.</li>
+<li>עוגן לכבל שורטט בסקריפט ואז נחתך בפעולה מאוחרת יותר. הבדיקה שלו עברה בכל זאת, כי היא בדקה את הפרמטר ולא את הגוף עצמו.</li>
+<li>המכסה התאים לגוף בשמונה מצבים. בשבעה מהם המסך שבצד הגזע פנה לכיוון הלא נכון.</li>
+<li>בדיקת בטיחות העיניים העבירה טבעת מסכה שהפתח שלה היה מעט גדול מדי, עם רצפה אמיתית של 24.93° מול גבול של 25°.</li>
+</ul>
+<p>אותו לקח חזר בשלושת התחומים: בדיקה שקוראת את המספרים של התכנון עצמו לא מוכיחה דבר. המבקרים חזרו ודרשו בדיקות שמודדות את הדבר שנבנה.</p>
+<h2 id="במה-claude-טעה">במה Claude טעה</h2>
+<ul>
+<li><strong>גודל קבל:</strong> בתוכנית הלוח נכתב שגודל הקבל 5 × 20 מ”מ. אלה מידות של נתיך.</li>
+<li><strong>מרווח שצוטט לא נכון:</strong> הוא אמר לי שהמרווח הצר ביותר בלוח הוא 0.355 מ”מ. המספר האמיתי היה 0.263 מ”מ, והוא תיקן את עצמו.</li>
+<li><strong>גודל משטח ההדפסה:</strong> תוכנית החלקים המודפסים הניחה משטח של 235 מ”מ. שלי 256 מ”מ. הגבול הועלה באמצע הבנייה.</li>
+<li><strong>בלי אפליקציה:</strong> בהתחלה הוא תכנן בלי אפליקציה ייעודית לטלפון. אני רציתי אחת.</li>
+<li><strong>סוכן תקוע:</strong> סוכן רקע אחד עמד כמעט חמש שעות עם סטטוס לא מעודכן. אני שמתי לב, לא Claude.</li>
+<li><strong>צילום מסך שגוי:</strong> הוא צילם את לוח הבקרה כשפתח את הקובץ ישירות, מצב שבו הדפדפן חוסם את הסקריפט, ודיווח על כפתורים חסרים שלא היו חסרים.</li>
+<li><strong>נסיגה בתוך תיקון:</strong> סבב התיקונים האחרון של הקושחה הכניס תקלה חדשה אחת, שתוקנה לאחר מכן.</li>
+</ul>
+<h2 id="מי-החליט-מה">מי החליט מה</h2>
+<h3 id="החלטות-שלי">החלטות שלי</h3>
+<ul>
+<li>האפקט: נקודות חלשות, במבט מהגזע כלפי מעלה.</li>
+<li>מראות שנעות, לייזרים שנשארים קבועים.</li>
+<li>Bluetooth, WiFi כבוי, ESP-IDF.</li>
+<li>חלון קנוי במקום מודפס.</li>
+<li>קודם חשמל מהרשת, סולרי אחר כך.</li>
+<li>טבעות מסכה מתחלפות לשתי זוויות קרן.</li>
+<li>מצב “מהשקיעה עד הזריחה”, וסכמה חשמלית אמיתית.</li>
+<li>FreeCAD.</li>
+<li>לוח בייצור: חור־עובר, בהלחמה ידנית שלי, ה־ESP32 מחובר בכבלים כך שכל דגם מתאים, ממיר המתח מחוץ ללוח, ורכיבים שערכם לא ודאי יושבים בתושבות.</li>
+<li>נתיך על הכבל.</li>
+<li>מיסב כדורי קנוי למפרק הסיבוב, והאפיצות שלו.</li>
+<li>גבול גודל ההדפסה.</li>
+<li>אפליקציה לטלפון, לאנדרואיד בלבד, פשוטה.</li>
+<li>מאגר פרטי לפרויקט, והעמוד הציבורי הזה.</li>
+</ul>
+<h3 id="החלטות-שclaude-קיבל-בעצמו">החלטות ש־Claude קיבל בעצמו</h3>
+<p>כל אחת נרשמה עם הנימוק ועם המחיר אם היא שגויה.</p>
+<ul>
+<li>שמונה לייזרים, ואורך הגל.</li>
+<li>המנועים (מנועי צעד עם תמסורת מדגם 28BYJ-48).</li>
+<li>מופע של ארבע שעות מהשקיעה כברירת מחדל.</li>
+<li>טלפון לא יכול לשחרר נעילת בטיחות; רק מסוף ה־USB יכול.</li>
+<li>מצב הכיוון מדליק לייזר אחד בכל פעם, רק מהמסוף, ל־60 שניות לכל היותר.</li>
+<li>אחרי קריסה המכשיר נשאר חשוך עד השקיעה הבאה.</li>
+<li>קבלי סינון נוספים על הלוח.</li>
+<li>ניתוב ידני של הלוח כשהנתב האוטומטי לא עלה.</li>
+<li>בלוק עצירה אחד עם שתי פאות במקום שני עמודים לגבול הסיבוב.</li>
+<li>לוחית רצפה נפרדת ומוברגת במארז.</li>
+<li>המסך שבצד הגזע הורחב מ־100° ל־150°. את זו אישרתי אחר כך.</li>
+</ul>
+<p>בסוף כל חלק עבודה Claude הציג לי את ההחלטות שקיבל בעצמו, כדי שאוכל לבטל אותן.</p>
+<h2 id="המספרים-עד-עכשיו">המספרים עד עכשיו</h2>
+<h3 id="זמן">זמן</h3>
+<ul>
+<li>יומיים קלנדריים.</li>
+<li>כ־31 שעות פעילות, כולל סוכנים שעבדו ברקע כשלא הייתי ליד המחשב.</li>
+</ul>
+<h3 id="אנשים-וסוכנים">אנשים וסוכנים</h3>
+<ul>
+<li>90 הודעות ממני, 14 מהן הצעות של Claude Code שאישרתי.</li>
+<li>76 סוכנים הופעלו: 27 בונים, 48 מבקרים, ובדיקת תכנון מוקדמת אחת.</li>
+<li>Claude Fable 5.2 הריץ את הסשן הראשי ואת הביקורות הסופיות. Claude Opus 5.5 ו־Claude Sonnet 5.5 עשו את רוב הבנייה והביקורת (40 ו־31 סוכנים). Claude Haiku 5.5 עשה שתי עבודות קטנות.</li>
+</ul>
+<h3 id="סבבי-ביקורת">סבבי ביקורת</h3>
+<div class="numbers">
+<table>
+<thead>
+<tr>
+<th>תחום</th>
+<th>ביקורות ראשונות</th>
+<th>ביקורות חוזרות</th>
+<th>סבבי תיקון</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>קושחה</td>
+<td>13</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr>
+<td>המעגל המודפס</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>חלקים מודפסים (עד עכשיו)</td>
+<td>8</td>
+<td>12</td>
+<td>12</td>
+</tr>
+<tr>
+<td>לוח הבקרה</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>הספירות של הקושחה והלוח שוחזרו מיומן הסשן, כי היומנים שלהם נמחקו כשהחלקים האלה מוזגו.</p>
+<h3 id="תוצרים">תוצרים</h3>
+<ul>
+<li>74 קומיטים.</li>
+<li>קושחה: 6,743 שורות, כמעט חצי מהן בדיקות.</li>
+<li>סקריפטים של הלוח והסכמה: 5,502 שורות.</li>
+<li>סקריפטים של תיב”ם: 13,356 שורות.</li>
+<li>לוח הבקרה: 551 שורות.</li>
+<li>כ־250 בדיקות אוטומטיות.</li>
+</ul>
+<h3 id="טוקנים">טוקנים</h3>
+<div class="numbers">
+<table>
+<thead>
+<tr>
+<th>מודל</th>
+<th>פלט</th>
+<th>נכתבו למטמון</th>
+<th>נקראו מהמטמון</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fable 5.2</td>
+<td>0.70 מיליון</td>
+<td>2.3 מיליון</td>
+<td>136 מיליון</td>
+</tr>
+<tr>
+<td>Opus 5.5</td>
+<td>6.9 מיליון</td>
+<td>25.2 מיליון</td>
+<td>582 מיליון</td>
+</tr>
+<tr>
+<td>Sonnet 5.5</td>
+<td>0.34 מיליון</td>
+<td>2.1 מיליון</td>
+<td>17.7 מיליון</td>
+</tr>
+<tr>
+<td>Haiku 5.5</td>
+<td>0.01 מיליון</td>
+<td>0.1 מיליון</td>
+<td>0.3 מיליון</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>כמעט כל מה שהמודלים קראו הגיע מהמטמון: כל סוכן קורא מחדש את ההקשר שלו בכל צעד, ולכן העמודה האחרונה כל כך גדולה.</p>
+<h3 id="עלות">עלות</h3>
+<ul>
+<li><strong>מה ששילמתי בפועל:</strong> מנוי Claude של 100 דולר לחודש, בלי שום תוספת.</li>
+<li><strong>במחירים של תשלום לפי טוקן:</strong> כ־379 דולר בקריאה האחרונה שלי של שורת הסטטוס של Claude Code, בבוקר היום השני. מאז צריכת הטוקנים גדלה בערך בשליש.</li>
+</ul>
+<h2 id="הצעדים-הבאים">הצעדים הבאים</h2>
+<p>הקושחה רצה לראשונה על חומרה אמיתית: נצרבה ללוח ESP32 חשוף, עלתה, התחברה בצימוד מאובטח לטלפון האנדרואיד שלי ושמרה הגדרה ששלחתי ב־Bluetooth. בלי חיישנים מחוברים היא השאירה את הלייזרים כבויים, כמתוכנן. כל השאר עוד לפניי.</p>
+<ol type="1">
+<li><strong>להזמין את המעגל המודפס</strong> ולהלחים אותו.</li>
+<li><strong>להדפיס קודם את חלקי הבדיקה,</strong> ורק אחר כך את החלקים. החלקים עוברים בדיקות גיאומטריות, וזה לא אותו דבר כמו להתאים זה לזה.</li>
+<li><strong>לעבור על רשימת הבדיקות לשולחן העבודה</strong> עם מנועים, לייזרים וחיישנים מחוברים. היא מכסה כל פונקציה, צעד אחר צעד.</li>
+<li><strong>להפעיל את לוח הבקרה מול המכשיר האמיתי.</strong> מבנה הבייטים שלו נבדק מול זה של הקושחה, וקישור ה־Bluetooth עובד מאפליקציית בדיקה כללית; לוח הבקרה עצמו עוד לא דיבר עם הלוח.</li>
+<li><strong>למדוד את הספק הלייזר</strong> במד הספק. עד אז הוא “לפי המוכר”.</li>
+<li><strong>להתקין על העץ,</strong> לפלס, ולבדוק שוב את הפילוס אחרי החודש החם הראשון.</li>
+</ol>
+<h2 id="מה-הייתי-אומר-למי-שמתחיל">מה הייתי אומר למי שמתחיל</h2>
+<ul>
+<li>תנו לו לשאול קודם. שיחת התכנון נמשכה שעתיים, ורוב ההחלטות שבאו אחריה נשענות עליה.</li>
+<li>בקשו לראות. התמונות תפסו בעיות שהטקסט לא תפס.</li>
+<li>שלמו על המבקרים. יותר סוכנים ביקרו מאשר בנו, וכמעט כל בעיה רצינית נמצאה בידי מבקר ולא בידי בונה.</li>
+<li>קראו את רשימת ההחלטות שהוא קיבל בשבילכם.</li>
+<li>בדיקות שעוברות אינן חומרה שעובדת.</li>
+</ul>
+</main>
+<footer><p>את העמוד הזה ניסח Claude מתוך רישומי הסשן והיסטוריית ה־git, ואני ערכתי אותו. הקוד של הפרויקט פרטי; <a href="app/">לוח הבקרה</a> ציבורי.</p></footer>
+</body>
+</html>
