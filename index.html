@@ -51,6 +51,7 @@
 <ul>
 <li><a href="#what-it-is" id="toc-what-it-is">What it is</a></li>
 <li><a href="#pictures" id="toc-pictures">Pictures</a></li>
+<li><a href="#the-physical-design" id="toc-the-physical-design">The physical design</a></li>
 <li><a href="#the-first-prompt" id="toc-the-first-prompt">The first prompt</a></li>
 <li><a href="#the-questions-claude-asked" id="toc-the-questions-claude-asked">The questions Claude asked</a></li>
 <li><a href="#prompts-that-changed-the-project" id="toc-prompts-that-changed-the-project">Prompts that changed the project</a></li>
@@ -121,6 +122,44 @@
 </div>
 <figcaption>The schematic, generated from a script, in its four blocks, and the phone control panel (shown disconnected). Click a picture for full size.</figcaption>
 </div>
+<h2 id="the-physical-design">The physical design</h2>
+<p>The box, the mechanism and the tree mount took more time and effort than everything else together. They needed 13 rounds of fixes; the firmware, the board and the control panel needed 10 between them. I did not expect that, and it is the part I would warn people about.</p>
+<h3 id="parts-as-scripts">Parts as scripts</h3>
+<p>I never opened a CAD program to draw. Every part is a Python script that FreeCAD runs: 27 printable pieces from about 13,600 lines, with the dimensions in one shared file. When I gave the real size of my printer’s bed, the limit changed in one line and every part was checked against it again.</p>
+<h3 id="the-order-it-was-built-in">The order it was built in</h3>
+<ol type="1">
+<li><strong>The optics, as numbers.</strong> Where each beam goes for every mirror position, before any part existed.</li>
+<li><strong>The mirror head and its tilt cradle.</strong></li>
+<li><strong>The yoke and the pan base</strong> that turn the head.</li>
+<li><strong>The ring of eight lasers</strong> and their aimable holders.</li>
+<li><strong>The drum and the electronics tray.</strong></li>
+<li><strong>The lid, the window and the mask rings</strong> that set the lowest beam angle.</li>
+<li><strong>The tree mount,</strong> then the whole unit assembled and checked as one thing.</li>
+</ol>
+<h3 id="checks-that-run-on-every-build">Checks that run on every build</h3>
+<p>Each build puts the whole device together and measures it:</p>
+<ul>
+<li><strong>Collisions:</strong> the mechanism is swept through its full pan and tilt range to see whether anything touches.</li>
+<li><strong>Beams:</strong> about 5,200 beam paths are traced to confirm that each leaves above the eye-safety angle and that the tree, the mount and the safety cord do not block them.</li>
+<li><strong>Mounting positions:</strong> 8,281 tilt settings of the mount, on trees from 100 to 800 mm across, checked for clearance to the bark.</li>
+<li><strong>Printing:</strong> every part must fit the bed and print without supports.</li>
+<li><strong>Water:</strong> where a drop goes if it gets in, and that it cannot reach the board.</li>
+<li><strong>Strength:</strong> a table of stresses for the mount under the unit’s weight, and for the safety cord’s anchor if the mount fails.</li>
+</ul>
+<p>By the end, one full build took almost an hour.</p>
+<h3 id="why-it-was-the-hard-part">Why it was the hard part</h3>
+<p>Code either passes its test or does not. A printed part has problems a test cannot see until someone thinks to ask:</p>
+<ul>
+<li><strong>Fits.</strong> A hole drawn at 10 mm does not print at 10 mm. The design includes small test pieces to print first, so the fits can be tuned to my printer and filament.</li>
+<li><strong>Water.</strong> It runs along wires and clings to the underside of surfaces. Keeping it off the board took three rounds.</li>
+<li><strong>Time.</strong> Plastic under load slowly sags. The mount is designed to sag no more than 1.5° over the years, and the instructions will say to re-level it after the first warm month.</li>
+<li><strong>Weight.</strong> The unit is about 3.6 kg, hanging off the side of a tree.</li>
+<li><strong>Strength.</strong> Printed plastic is weaker across its layers than along them, and the figure used is an assumption, not a measurement of my filament.</li>
+</ul>
+<h3 id="the-mount">The mount</h3>
+<p>The mount went through the most change. It began as a saddle for an upright trunk. One message from me, that the unit would go on side branches, made it a two-axis toothed joint with a second saddle for horizontal limbs, on anything from 100 to 800 mm across.</p>
+<p>The safety cord took four rounds by itself. A reviewer ran a structural simulation and found that the cord’s anchor bracket would snap at about 1,000 N, when it has to hold about 2,350 N if the mount fails. The bracket was 6 by 28 mm at its weakest point and is now 35 by 40 mm. The reviewer then found a smaller concern next to it, and I stopped the fifth round there: this is a backup for a backup, and it was good enough.</p>
+<p>None of it has been printed yet. The checks say it fits, clears, drains and holds. The printer and the tree will have the last word.</p>
 <h2 id="the-first-prompt">The first prompt</h2>
 <p>I typed exactly this, typos included:</p>
 <div class="prompt">
@@ -341,8 +380,8 @@
 <tr>
 <td>Printed parts (so far)</td>
 <td>8</td>
-<td>12</td>
-<td>12</td>
+<td>13</td>
+<td>13</td>
 </tr>
 <tr>
 <td>Control panel</td>
@@ -359,7 +398,7 @@
 <li>74 commits.</li>
 <li>Firmware: 6,743 lines, nearly half of it tests.</li>
 <li>Board and schematic scripts: 5,502 lines.</li>
-<li>CAD scripts: 13,356 lines.</li>
+<li>CAD scripts: 13,640 lines.</li>
 <li>Control panel: 551 lines.</li>
 <li>About 250 automated tests.</li>
 </ul>
