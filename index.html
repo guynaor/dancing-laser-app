@@ -65,6 +65,9 @@
 </nav>
 <p>I have a very large tree, and I wanted a box strapped to it that throws faint red laser dots up into the canopy and makes them dance. This page is about how I built it: just me, one Claude Code session, two days, and no code typed by hand. It covers the firmware, the circuit board, the 3D-printed parts and a phone control panel.</p>
 <p>I wrote it for people learning to build things with AI. It shows my prompts as I typed them, the questions Claude asked back, which decisions were mine and which were Claude’s, what the reviews caught, what went wrong, and what it cost.</p>
+<div class="wide">
+<figure><video src="img/exploded.mp4" poster="img/exploded-poster.jpg" autoplay muted loop playsinline controls width="1280" height="960" style="width:100%;height:auto;display:block"></video><figcaption>Every part of the device, coming together: lid and window on top, the eight lasers and the mirror mechanism inside, the electronics tray below, and the tree mount at the side.</figcaption></figure>
+</div>
 <h2 id="what-it-is">What it is</h2>
 <ul>
 <li><strong>The tree:</strong> my ice cream bean tree, about 10 m high, with a canopy about 30 m around, dense enough to make its own shade.</li>
@@ -413,10 +416,12 @@
 </ol>
 <h2 id="what-i-would-tell-someone-starting">What I would tell someone starting</h2>
 <ul>
+<li>Use a top model (Fable or Opus) as the main agent, at a high or maximum thinking level. It plans the work, briefs the other agents and judges their results, so its quality sets the ceiling.</li>
 <li>Let it ask questions first. The design conversation was a few short exchanges spread over two hours, and most later decisions trace back to it.</li>
 <li>Ask to see things. The pictures caught problems the text did not.</li>
 <li>Pay for the reviewers. More agents reviewed than built, and nearly every serious problem was found by a reviewer, not a builder.</li>
 <li>Read the list of decisions it made for you.</li>
+<li>Agents tend to over-engineer simple things to make them perfect. Tell them when good enough is enough for your project. I stopped a fifth round of fixes on a backup safety part for that reason.</li>
 <li>Passing tests is not working hardware.</li>
 </ul>
 </main>
