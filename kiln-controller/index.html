@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln Controller</title>
+<meta name="description" content="How one person replaced a kiln’s factory touchscreen with a potter-friendly one, built with Claude Code in about 20 hours of the owner’s time, with the prompts, the decisions, the reviews, the wiring and the cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="canopy">
+  <nav class="topbar" aria-label="Site">
+    <a class="lang" href="he.html" lang="he" hreflang="he">עברית</a>
+  </nav>
+  <div class="hero">
+    <h1>Kiln Controller</h1>
+    <p class="lede">A studio kiln, a Yudian controller that fires it, and the touchscreen, phone app and printed enclosure I built around them with Claude Code, in about 20 hours of my own time, without typing any code or drawing any part.</p>
+  </div>
+  <figure class="hero-shot"><img src="img/screen-firing-en.png" alt="The new touchscreen during a firing, showing the kiln temperature, the target, the power and the curve"></figure>
+</header>
+<main>
+
+<nav class="contents" aria-label="On this page">
+<h2>On this page</h2>
+<ul>
+<li><a href="#what-it-is" id="toc-what-it-is">What it is</a></li>
+<li><a href="#the-enclosure" id="toc-the-enclosure">The enclosure</a></li>
+<li><a href="#the-screens" id="toc-the-screens">The screens</a></li>
+<li><a href="#the-protection-circuit" id="toc-the-protection-circuit">The protection circuit</a></li>
+<li><a href="#how-it-was-built" id="toc-how-it-was-built">How it was built</a></li>
+<li><a href="#prompts-that-changed-the-project" id="toc-prompts-that-changed-the-project">Prompts that changed the project</a></li>
+<li><a href="#who-decided-what" id="toc-who-decided-what">Who decided what</a></li>
+<li><a href="#what-the-reviews-caught" id="toc-what-the-reviews-caught">What the reviews caught</a></li>
+<li><a href="#what-went-wrong-on-the-real-hardware" id="toc-what-went-wrong-on-the-real-hardware">What went wrong on the real hardware</a></li>
+<li><a href="#the-numbers" id="toc-the-numbers">The numbers</a></li>
+<li><a href="#what-i-would-tell-someone-starting" id="toc-what-i-would-tell-someone-starting">What I would tell someone starting</a></li>
+</ul>
+</nav>
+<p>We have a new electric pottery kiln we brought from China. It came with a Yudian AI-838 temperature controller and an industrial touchscreen (HMI), which is very unfriendly for users. I decided to replace the existing HMI with a much more potter friendly one.</p>
+<p>I built it with Claude Code in about 20 hours of my own time, without typing a line of code or drawing a CAD sketch. The calendar says three and a half weeks, but most of it was built in the first few days; then we waited for the touchscreen board to arrive.</p>
+<p>This page is for people learning to build things with AI: the prompts that mattered, who decided what, what the reviews caught, what went wrong on the real kiln, and what it cost.</p>
+<div class="wide pair">
+<figure><img src="img/the-kiln.jpg" alt="The kiln in the studio, with its control cabinet on the wall beside it"><figcaption>The kiln, with its control cabinet on the wall to the left. The small kiln in front is the old one.</figcaption></figure>
+<figure><img src="img/photo-cabinet-installed.jpg" alt="The cabinet door with the new touchscreen in its black frame next to the Yudian controller, both showing 51 degrees"><figcaption>The new screen in the cabinet door, next to the Yudian. It is resting, showing only the kiln temperature. The Wi-Fi antenna stands on top of the cabinet.</figcaption></figure>
+</div>
+<h2 id="what-it-is">What it is</h2>
+<ul>
+<li><strong>The kiln:</strong> three-phase, electric. The Yudian runs every firing.</li>
+<li><strong>The touchscreen:</strong> a Waveshare 7-inch ESP32-S3 board (1024 × 600) that talks to the Yudian over RS-485. Potters pick a program by name, edit it, start it with a PIN, and watch the temperature and power curves.</li>
+<li><strong>The phone app:</strong> Hebrew and English, with live status, remote start and stop, firing history and push notifications.</li>
+<li><strong>The cloud:</strong> the backend, where all the data is stored and kept as history, and which syncs the phones and the kiln. The local screen works fully without it; a firing never depends on Wi-Fi.</li>
+<li><strong>Updates:</strong> signed firmware over Wi-Fi, installed only when the kiln is idle or cooling.</li>
+<li><strong>Safety:</strong> the over-temperature trip is a hardware relay circuit. The software shows it and explains it, and never replaces it.</li>
+</ul>
+<h2 id="the-enclosure">The enclosure</h2>
+<p>The new screen came naked: a glass front with a circuit board on its back. So we had to develop an enclosure for it, and make it fit the opening the factory screen left in the cabinet door.</p>
+<div class="wide pair">
+<figure><img src="img/board-front.jpg" alt="The Waveshare 7-inch touchscreen board seen from the front, showing a demo screen"><figcaption>The bare touchscreen as it is sold. The screen content is the seller's demo. Picture: Waveshare product listing.</figcaption></figure>
+<figure><img src="img/board-back-callouts.jpg" alt="The back of the board with numbered connectors and buttons"><figcaption>The back. This project uses the RS-485 header (11) for the Yudian and the sensor header (9). Power is 24 V from the cabinet into a converter, whose USB-C lead goes into the upper USB port (5). Picture: Waveshare product listing.</figcaption></figure>
+</div>
+<div class="wide">
+<figure><video src="img/enclosure-assembly.mp4" poster="img/enclosure-assembly-poster.jpg" autoplay muted loop playsinline controls width="1280" height="960" style="width:100%;height:auto;display:block"></video><figcaption>How it goes together. In front of the door sheet: the black frame, the display, and the rear plate that holds the glass in. Behind it: the low tray, the power converter, and the board box with its printed labels. Four screws through the tray clamp the door between the two halves. Rendered from the model the parts were printed from; the screws are not drawn.</figcaption></figure>
+</div>
+<p>Claude built the parts as one parametric model, through a CAD program’s command interface. Every size is a named number, so when a measurement changed, the bezel, the cover and the print files followed.</p>
+<p>Measurements did change: the opening went through four sizes, from 192 × 138 mm off a photo to 190 × 138 mm at the end. What settled it was a printed test frame, 30 grams and under an hour to print, that I held in the real opening before printing the real parts.</p>
+<p>Seeing each version changed it more than any drawing. I asked for a low tray over the screen with a small box over the board, in place of one deep box, and for the connector names printed in black as a second colour.</p>
+<div class="wide trio">
+<figure><img src="img/photo-board-in-tray.jpg" alt="The bare board seen through the back tray"><figcaption>The board in the low back tray, before the board box goes on.</figcaption></figure>
+<figure><img src="img/photo-box-labels.jpg" alt="The board box with black printed labels"><figcaption>The board box, with the connector names printed in black.</figcaption></figure>
+<figure><img src="img/photo-door-inside.jpg" alt="The inside of the cabinet door with the printed back cover and the wiring"><figcaption>On the inside of the door, with the 24 V to 5 V converter below it and the back of the Yudian on the right.</figcaption></figure>
+</div>
+<h2 id="the-screens">The screens</h2>
+<div class="wide trio screens">
+<figure><img src="img/screen-firing-he.png" alt="The firing screen in Hebrew"><figcaption>A firing, Hebrew by default. Orange is temperature, teal is power.</figcaption></figure>
+<figure><img src="img/screen-cooling-he.png" alt="The cooling screen with the predicted cool-down"><figcaption>After the firing: the dashed line is the predicted cool-down, with the time it will be safe to open.</figcaption></figure>
+<figure><img src="img/screen-program-en.png" alt="One program with its steps"><figcaption>One program: steps as "go to this temperature in this time".</figcaption></figure>
+</div>
+
+<div class="wide phones screens">
+<figure><img src="img/app-firing-he.png" alt="The phone app during a firing, in Hebrew"><figcaption>The phone app during a firing.</figcaption></figure>
+<figure><img src="img/app-programs-en.png" alt="The phone app's program list in English"><figcaption>Programs in the app.</figcaption></figure>
+<figure><img src="img/app-detail-en.png" alt="A finished firing in the phone app"><figcaption>A finished firing.</figcaption></figure>
+</div>
+<p class="wide" style="margin-top:-1rem"><span style="font-size:0.88rem;color:var(--moss)">These pictures come from the desktop simulator and the app's automated tests, with made-up firings.</span></p>
+<h2 id="the-protection-circuit">The protection circuit</h2>
+<p>Before any software, I wanted the kiln to be safe when nobody is there. I worked that out in a separate Claude chat, which produced a set of drawings: <a href="wiring.html">the full wiring page</a>.</p>
+<div class="wide pair">
+<figure><img src="img/photo-protection-circuit.jpg" alt="Inside the cabinet: terminal blocks, a small relay, the main contactor, a 24 V power supply and the three-phase power regulator"><figcaption>Inside the cabinet. Bottom centre, left to right: the small trip relay (K2), the main contactor (K1) and the 24 V supply. Top right: the power regulator (SCR) with its fan.</figcaption></figure>
+<figure><a href="wiring.html?state=latched"><img src="img/wiring-control-tripped.png" alt="Control circuit ladder diagram in the tripped state"></a><figcaption>The control circuit after a trip. The Yudian's alarm contact pulls in K2, which holds itself on and cuts K1's coil. K1 sits before the SCR, so the elements lose power even if the SCR has failed short. Only the reset button, or a power cycle, releases it.</figcaption></figure>
+</div>
+<p>Three alarms land on that one latch:</p>
+<table>
+<thead>
+<tr>
+<th>Alarm</th>
+<th>Setting</th>
+<th>Fires when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HIAL</td>
+<td>1330 °C</td>
+<td>The kiln is above 1330, or the thermocouple is broken</td>
+</tr>
+<tr>
+<td>HdAL</td>
+<td>100 °C</td>
+<td>The kiln is more than 100 above the program: a stuck SCR</td>
+</tr>
+<tr>
+<td>LdAL</td>
+<td>−200 °C</td>
+<td>The kiln is more than 200 below the program</td>
+</tr>
+</tbody>
+</table>
+<p>The third is the subtle one. The controller carries on after a short power cut, which I want. But if the kiln dropped 200 °C while the power was off, re-heating would shock the ware, so it trips before the elements get power.</p>
+<h2 id="how-it-was-built">How it was built</h2>
+<p>Claude Code ran with the <em>superpowers</em> plugin, which supplies the process:</p>
+<ol type="1">
+<li><strong>A design conversation,</strong> then a written design that I approved.</li>
+<li><strong>A plan,</strong> split into tasks: 70 in all.</li>
+<li><strong>A builder agent per task,</strong> which writes the tests first, and <strong>a different reviewer agent</strong> that tries to break the result.</li>
+<li><strong>A whole-branch review</strong> at the end of each piece of work.</li>
+</ol>
+<p>The main session wrote little code. It briefed agents, ruled on their disagreements, and talked to me. I also asked Gemini, GPT and fresh Claude sessions to review the whole repository.</p>
+<h3 id="a-simulated-yudian">A simulated Yudian</h3>
+<p>I had no spare controller, and the touchscreen board took almost three weeks to arrive. So on the first evening Claude built a simulator of the Yudian: a program that answers on a serial port exactly as the real controller does, runs a program, and heats a pretend kiln.</p>
+<p>Everything was tested against it. A second simulator drew the real firmware’s screens in a window on my computer, where I approved every screen. An old board from my previous kiln remote, wired to the simulated Yudian through a real RS-485 adapter, proved the cloud link and the first updates.</p>
+<p>When the real board arrived, the firmware that had only ever run in a window came up on it the same evening.</p>
+<h2 id="prompts-that-changed-the-project">Prompts that changed the project</h2>
+<p>I sent about 400 messages. Most were short: “ok, continue”, “merge it”, a measurement. These changed what got built:</p>
+<table>
+<thead>
+<tr>
+<th>My prompt</th>
+<th>What it changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="typed">MAybe it is better to read the current program programmed into the Yudian and display it on boot and its state, since the Yudian is independent from the HMI/ESP32, and more robust</span></td>
+<td>The controller is the source of truth, and the screen is a view of it.</td>
+</tr>
+<tr>
+<td><span class="typed">I configured the kiln to trigger the alarm on those differential ones. As I want the kiln in resume mode, but I never want it resumed if it dropped more than 200C</span></td>
+<td>Overturned Claude’s “warnings only”. My tested alarm values became the recommended set.</td>
+</tr>
+<tr>
+<td><span class="typed">This seems like an overengineering. RTDB can store those easily … we are talking about 50-60 firings a year</span></td>
+<td>A second database was dropped.</td>
+</tr>
+<tr>
+<td><span class="typed">even if the cloud is disconnecvted, the local touch screen can still perform firings and work offline</span></td>
+<td>A standing rule for everything after it.</td>
+</tr>
+<tr>
+<td><span class="typed">a flash that can’t be mounted SHOULD be erased, or else I have to take it to the workshop and it isn’t doable</span></td>
+<td>Every recovery has a method that works at the kiln, with no laptop.</td>
+</tr>
+<tr>
+<td><span class="typed">why not make the back cover a stepped design? start low on the acreen area, then raise around the board area?</span></td>
+<td>The back cover became a low tray and a small board box.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="who-decided-what">Who decided what</h2>
+<h3 id="decisions-i-made">Decisions I made</h3>
+<ul>
+<li>Full remote control from the phone, and program editing on the screen. Claude had proposed less of both.</li>
+<li>Hebrew by default, with my wording, word by word.</li>
+<li>The alarm values and their wiring to the trip relay.</li>
+<li>Updates install only while the kiln is idle or cooling.</li>
+</ul>
+<h3 id="decisions-claude-made-on-its-own">Decisions Claude made on its own</h3>
+<p>Each was written down with its reason, so I could overrule it.</p>
+<ul>
+<li>Scheduled starts run on the unit, so they work without the cloud.</li>
+<li>A firing started on the controller’s own panel is recorded as “external”, not as an error.</li>
+<li>The alarm routing setting is read-only on the screen.</li>
+<li>A remote Stop always stops whatever is running.</li>
+</ul>
+<h2 id="what-the-reviews-caught">What the reviews caught</h2>
+<p>Every item here had passed its builder’s own tests.</p>
+<ul>
+<li><strong>The over-temperature alarm could be switched off from the screen</strong> with no warning.</li>
+<li><strong>A restored schedule whose time had passed would start a firing within seconds,</strong> with nobody there.</li>
+<li><strong>A Start tapped with no signal reached the kiln hours later,</strong> when the phone found signal again. Commands now expire after 15 seconds.</li>
+<li><strong>The first pairing of every new board would have failed.</strong> Found by Gemini, before the board arrived.</li>
+<li><strong>The screen’s power pin was never switched on.</strong> Found by GPT, also before the board arrived.</li>
+<li><strong>A failed update retried without limit,</strong> rewriting the same flash memory thousands of times a day.</li>
+</ul>
+<p>Nearly every serious problem was found by someone who did not write the code.</p>
+<h2 id="what-went-wrong-on-the-real-hardware">What went wrong on the real hardware</h2>
+<p>The reviews and the simulators did not catch everything.</p>
+<ul>
+<li><strong>The picture jumped on every redraw.</strong> The display was clocked faster than its memory could feed. A slower pixel clock fixed it.</li>
+<li><strong>The cloud link kept dropping during a firing.</strong> A memory setting left too little room for encryption.</li>
+<li><strong>The screen checked my own wiring.</strong> On the day it met the real Yudian, it showed two red marks: the low alarm was connected to no relay. The controller’s alarm routing was 101, and my own drawing said 5505. I fixed it on the controller’s panel. The software cannot change that setting, on purpose; reading it was enough.</li>
+<li><strong>The first real firing tripped at once.</strong> We sent the low alarm as +200. The real controller wants −200, as the manual says.</li>
+<li><strong>A 20-minute step ran for 2 minutes.</strong> The real controller counts tenths of a minute. The simulated Yudian had the same two mistakes built in, so every test had passed. Both were fixed and updated over Wi-Fi the same morning, and the test firing then ran to its end.</li>
+<li><strong>The enclosure, four times:</strong> a USB opening in the wrong place, a clearance guessed from a photo as 3 cm when it was 1 cm, connector labels in the wrong order, and the antenna hole in the opposite corner.</li>
+</ul>
+<h2 id="the-numbers">The numbers</h2>
+<ul>
+<li><strong>My time:</strong> about 20 hours. That is my estimate; nothing recorded it.</li>
+<li><strong>Calendar:</strong> 25 days from the first prompt to a firing on the real kiln, about two weeks of them waiting for the board.</li>
+<li><strong>Agents:</strong> 276 dispatched, more of them reviewers than builders.</li>
+<li><strong>Output:</strong> 466 commits in 63 pull requests, and 21 firmware releases over Wi-Fi.</li>
+<li><strong>Code:</strong> about 49,000 lines, plus 58,000 lines of tests and 10,500 of simulators.</li>
+<li><strong>Cost:</strong> I used my $100 Claude subscription. Without a subscription, the estimated cost is about $1,000 all in all.</li>
+</ul>
+<h2 id="what-i-would-tell-someone-starting">What I would tell someone starting</h2>
+<ul>
+<li><strong>Know your machine first.</strong> The weeks I spent with the controller and the wiring are why I could overrule the AI on alarms and power cuts. It reads manuals faster than I do. It had not stood at my kiln.</li>
+<li><strong>Build the stand-ins before the hardware,</strong> and then expect the hardware to disagree. A simulator is only as right as what you told it.</li>
+<li><strong>Pay for the reviewers, and bring in strangers.</strong> The two findings that would have stopped the board working at all came from other companies’ models.</li>
+<li><strong>Ask to see things.</strong> The mock-ups, the simulator, the CAD model, a printed test frame. Each one caught something the text had not.</li>
+<li><strong>Make it read, not write, where safety lives.</strong> The software can show me that my relay routing is wrong. It cannot change it.</li>
+</ul>
+</main>
+<footer><p>Claude drafted this page from the session records and the git history, and I edited it. The project’s code is private. The <a href="wiring.html">wiring drawings</a> are on a page of their own.</p></footer>
+</body>
+</html>
